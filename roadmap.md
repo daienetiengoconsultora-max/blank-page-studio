@@ -11,5 +11,6 @@
 - [ ] Advogado parceiro revisar minuta do contrato e textos do site (aguarda cliente)
 - [ ] Depoimentos reais com autorização (aguarda cliente)
 - [ ] Ativar proteção de senhas vazadas no painel do Supabase (aguarda cliente)
+- [x] Bloquear leitura pública de contratos arquivados e testar links ativos/arquivados sem manter registros de teste
 - [ ] Domínio próprio (.com.br) quando disponível
 - [ ] CNPJ e dados institucionais no rodapé/site quando confirmados
