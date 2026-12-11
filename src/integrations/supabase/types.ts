@@ -27,6 +27,7 @@ export type Database = {
           status: string
           storage_path: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content_type?: string | null
@@ -79,6 +80,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_fee?: number | null
           city?: string | null
@@ -124,6 +126,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -165,6 +168,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           body?: string
@@ -231,6 +235,7 @@ export type Database = {
           principal: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           annual_rate: number
           created_at?: string
@@ -278,6 +283,7 @@ export type Database = {
           profile: string | null
           risk_profile: string | null
         }
+        ComputedFields: never
         Insert: {
           contact?: string | null
           created_at?: string
@@ -318,6 +324,7 @@ export type Database = {
           lead_id: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type?: string
           created_at?: string
@@ -350,7 +357,7 @@ export type Database = {
         Row: {
           amount: number | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           lead_id: string
           monthly_payment: number | null
@@ -360,10 +367,11 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           lead_id: string
           monthly_payment?: number | null
@@ -376,7 +384,7 @@ export type Database = {
         Update: {
           amount?: number | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           lead_id?: string
           monthly_payment?: number | null
@@ -424,6 +432,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           birth_date?: string | null
@@ -495,6 +504,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           documents_received_at?: string | null
@@ -543,6 +553,7 @@ export type Database = {
           status: string
           template_key: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -581,6 +592,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -618,6 +630,7 @@ export type Database = {
           term_months: number | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           administration_fee?: number | null
           category?: string | null
@@ -659,6 +672,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -680,6 +694,7 @@ export type Database = {
           updated_at: string
           window_started_at: string
         }
+        ComputedFields: never
         Insert: {
           key_hash: string
           request_count?: number
@@ -701,6 +716,7 @@ export type Database = {
           updated_at: string
           window_started_at: string
         }
+        ComputedFields: never
         Insert: {
           bucket_key: string
           request_count?: number
@@ -730,6 +746,7 @@ export type Database = {
           source_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           annual_rate: number
           category: string
@@ -767,6 +784,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details: string
@@ -784,7 +802,7 @@ export type Database = {
       simulations: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           lead_id: string
           owner_id: string
@@ -792,9 +810,10 @@ export type Database = {
           requested_amount: number | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           lead_id: string
           owner_id: string
@@ -804,7 +823,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           lead_id?: string
           owner_id?: string
@@ -840,8 +859,8 @@ export type Database = {
         Returns: string
       }
       get_contract_for_signing: { Args: { p_token: string }; Returns: Json }
-      is_crm_admin: { Args: never; Returns: boolean }
-      is_dtm_owner: { Args: never; Returns: boolean }
+      is_crm_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_dtm_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       receive_contact_lead: {
         Args: {
           p_client_type: string
