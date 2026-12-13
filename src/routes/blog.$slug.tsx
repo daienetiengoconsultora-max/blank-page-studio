@@ -18,6 +18,12 @@ export const Route = createFileRoute("/blog/$slug")({
             "article",
           ),
           meta: [
+            ...seo(
+              `/blog/${params.slug}`,
+              `${loaderData.title} | Blog DTM Soluções Financeiras`,
+              loaderData.excerpt,
+              "article",
+            ).meta,
             { property: "article:published_time", content: loaderData.date },
             { property: "article:section", content: loaderData.category },
           ],
