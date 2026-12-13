@@ -23,8 +23,10 @@ export const Route = createFileRoute("/sobre")({
 
       <h2>Quem somos</h2>
       <p>
-        {COMPANY.legalName} · CNPJ {COMPANY.cnpj}<br />
-        {COMPANY.address}<br />
+        {COMPANY.legalName} · CNPJ {COMPANY.cnpj}
+        <br />
+        {COMPANY.address}
+        <br />
         {COMPANY.years} anos de atuação · {COMPANY.diagnoses} diagnósticos realizados
       </p>
 
@@ -39,7 +41,10 @@ export const Route = createFileRoute("/sobre")({
       <h2>Nossos compromissos</h2>
       <ul>
         <li>Transparência sobre o que pode e o que não pode ser feito</li>
-        <li>Nenhuma promessa de aprovação de crédito, aumento garantido de score ou exclusão garantida de dívidas</li>
+        <li>
+          Nenhuma promessa de aprovação de crédito, aumento garantido de score ou exclusão garantida
+          de dívidas
+        </li>
         <li>Custos e opções explicados antes de qualquer contratação</li>
         <li>Respeito aos seus dados, conforme a LGPD</li>
         <li>Atendimento humano e individualizado</li>
@@ -59,8 +64,7 @@ export const Route = createFileRoute("/sobre")({
           className="inline-block rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
         >
           Falar no WhatsApp
-        </a>
-        {" "}
+        </a>{" "}
         <Link
           to="/"
           hash="diagnostico"

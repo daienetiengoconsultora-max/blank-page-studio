@@ -208,8 +208,9 @@ export function ContractsModule({ userId }: { userId: string }) {
   return (
     <div className="space-y-5">
       <p className="rounded-2xl border border-accent bg-card p-4 text-sm">
-        Gere o contrato no CRM, envie o link por <strong>WhatsApp</strong> ou <strong>e-mail</strong>.
-        O cliente assina na página pública com foto do rosto — sem acesso ao CRM.
+        Gere o contrato no CRM, envie o link por <strong>WhatsApp</strong> ou{" "}
+        <strong>e-mail</strong>. O cliente assina na página pública com foto do rosto — sem acesso
+        ao CRM.
       </p>
       <Card title="Novo contrato">
         <div className="flex flex-wrap gap-2">
@@ -325,7 +326,10 @@ export function ContractsModule({ userId }: { userId: string }) {
                       </button>
                     )}
                     {c.client_selfie_base64 && (
-                      <button className={btnGhost} onClick={() => setSelfieOf(selfieOf === c.id ? null : c.id)}>
+                      <button
+                        className={btnGhost}
+                        onClick={() => setSelfieOf(selfieOf === c.id ? null : c.id)}
+                      >
                         {selfieOf === c.id ? "Ocultar selfie" : "Ver selfie"}
                       </button>
                     )}

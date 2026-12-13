@@ -18,8 +18,8 @@ export const Route = createFileRoute("/como-funciona")({
 
       <h2>1. Formulário ou WhatsApp</h2>
       <p>
-        Você informa nome, WhatsApp, se é CPF ou CNPJ, valor aproximado e, se souber, o credor.
-        Leva menos de um minuto. Também pode mandar mensagem direto no WhatsApp.
+        Você informa nome, WhatsApp, se é CPF ou CNPJ, valor aproximado e, se souber, o credor. Leva
+        menos de um minuto. Também pode mandar mensagem direto no WhatsApp.
       </p>
 
       <h2>2. Contato humano</h2>

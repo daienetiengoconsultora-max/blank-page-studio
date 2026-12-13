@@ -16,23 +16,25 @@ export const Route = createFileRoute("/servicos/$slug")({
             `${loaderData.name} | DTM Soluções Financeiras`,
             loaderData.short,
           ),
-          scripts: [{
-            type: "application/ld+json",
-            children: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: loaderData.name,
-              description: loaderData.short,
-              serviceType: loaderData.name,
-              provider: {
-                "@type": "Organization",
-                name: BRAND,
-                url: SITE_URL,
-              },
-              areaServed: { "@type": "Country", name: "Brasil" },
-              url: `${SITE_URL}/servicos/${params.slug}`,
-            }),
-          }],
+          scripts: [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Service",
+                name: loaderData.name,
+                description: loaderData.short,
+                serviceType: loaderData.name,
+                provider: {
+                  "@type": "Organization",
+                  name: BRAND,
+                  url: SITE_URL,
+                },
+                areaServed: { "@type": "Country", name: "Brasil" },
+                url: `${SITE_URL}/servicos/${params.slug}`,
+              }),
+            },
+          ],
         }
       : { meta: [{ title: "Serviço não encontrado" }, { name: "robots", content: "noindex" }] },
   component: ServicePage,

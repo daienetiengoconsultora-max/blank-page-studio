@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -25,25 +25,18 @@ export function LeadsModule({ userId }: { userId: string }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
-  const followUpCount = useMemo(
-    () => leads.filter((l) => needsFollowUp(l.last_contact_at, l.status)).length,
-    [leads],
-  );
+  const followUpCount = leads.filter((l) => needsFollowUp(l.last_contact_at, l.status)).length;
 
-  const filtered = useMemo(
-    () =>
-      leads.filter(
-        (l) =>
-          (!stage || l.status === stage) &&
-          (!type || l.client_type === type) &&
-          (!source || (l.source ?? "") === source) &&
-          (!onlyFollowUp || needsFollowUp(l.last_contact_at, l.status)) &&
-          (!q ||
-            `${l.full_name} ${l.phone} ${l.email ?? ""} ${l.cpf_cnpj ?? ""} ${l.source ?? ""}`
-              .toLowerCase()
-              .includes(q.toLowerCase())),
-      ),
-    [leads, q, stage, type, source, onlyFollowUp],
+  const filtered = leads.filter(
+    (l) =>
+      (!stage || l.status === stage) &&
+      (!type || l.client_type === type) &&
+      (!source || (l.source ?? "") === source) &&
+      (!onlyFollowUp || needsFollowUp(l.last_contact_at, l.status)) &&
+      (!q ||
+        `${l.full_name} ${l.phone} ${l.email ?? ""} ${l.cpf_cnpj ?? ""} ${l.source ?? ""}`
+          .toLowerCase()
+          .includes(q.toLowerCase())),
   );
   const current = leads.find((l) => l.id === selected) ?? null;
 
@@ -281,9 +274,7 @@ function LeadDetail({ lead, userId }: { lead: Lead; userId: string }) {
       return [
         ...a.data.map((x) => ({
           id: x.id,
-          kind: x.description.startsWith("DTM_SERVICE:")
-            ? "Serviço DTM"
-            : x.activity_type,
+          kind: x.description.startsWith("DTM_SERVICE:") ? "Serviço DTM" : x.activity_type,
           text: (() => {
             if (!x.description.startsWith("DTM_SERVICE:")) return x.description;
             try {
@@ -446,7 +437,9 @@ function LeadDetail({ lead, userId }: { lead: Lead; userId: string }) {
         <dt className="text-muted-foreground">Origem</dt>
         <dd>{lead.source ?? "—"}</dd>
         <dt className="text-muted-foreground">Último contato</dt>
-        <dd>{lead.last_contact_at ? new Date(lead.last_contact_at).toLocaleString("pt-BR") : "—"}</dd>
+        <dd>
+          {lead.last_contact_at ? new Date(lead.last_contact_at).toLocaleString("pt-BR") : "—"}
+        </dd>
       </dl>
 
       {lead.notes && <p className="mt-3 rounded-xl bg-card p-3 text-sm">Mensagem: {lead.notes}</p>}
@@ -501,7 +494,12 @@ function LeadDetail({ lead, userId }: { lead: Lead; userId: string }) {
       )}
 
       <form onSubmit={addNote} className="mt-4 flex gap-2">
-        <input name="note" className={input} placeholder="Adicionar nota na timeline" maxLength={2000} />
+        <input
+          name="note"
+          className={input}
+          placeholder="Adicionar nota na timeline"
+          maxLength={2000}
+        />
         <button className={btn}>Salvar</button>
       </form>
 

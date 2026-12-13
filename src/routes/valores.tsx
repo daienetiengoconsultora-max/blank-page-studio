@@ -65,9 +65,17 @@ function Valores() {
           </p>
           <h2 className="font-display text-2xl font-semibold text-primary">Importante</h2>
           <ul className="list-disc space-y-2 pl-5">
-            <li>O diagnóstico não garante aumento de score, aprovação de crédito ou exclusão de registros.</li>
-            <li>Qualquer serviço adicional depende de análise individual e aceite prévio do cliente.</li>
-            <li>A DTM Soluções Financeiras presta consultoria e orientação; não é escritório de advocacia.</li>
+            <li>
+              O diagnóstico não garante aumento de score, aprovação de crédito ou exclusão de
+              registros.
+            </li>
+            <li>
+              Qualquer serviço adicional depende de análise individual e aceite prévio do cliente.
+            </li>
+            <li>
+              A DTM Soluções Financeiras presta consultoria e orientação; não é escritório de
+              advocacia.
+            </li>
           </ul>
         </div>
       </section>

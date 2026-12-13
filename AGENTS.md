@@ -10,6 +10,8 @@
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Keep generated platform files unchanged and exempt only their formatting from lint; ignore build caches because they are not authored source.
+- Recompute time-dependent CRM filters on render instead of memoizing only by rows and filters, so deadlines and current-period summaries do not become stale.
 - CRM tables are guarded by RLS `is_dtm_owner()` (admin role + authorized email); the `_authenticated` route gate is UX only — why: security must hold at the database.
 - Public visitors only write leads through SECURITY DEFINER RPCs (`receive_contact_lead`) with rate limiting; never grant anon table access — why: visitors must not read client data.
 - Business rules (prices, stages, 15-day alert, authorized email) live in `src/lib/crm.ts` with tests in `src/test/crm-rules.test.ts`.

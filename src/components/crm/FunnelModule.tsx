@@ -83,7 +83,10 @@ export function FunnelModule({ userId }: { userId?: string }) {
                   </div>
                   <ul className="space-y-2">
                     {items.map((lead) => (
-                      <li key={lead.id} className="rounded-xl border border-border bg-background p-3">
+                      <li
+                        key={lead.id}
+                        className="rounded-xl border border-border bg-background p-3"
+                      >
                         <p className="font-semibold text-primary">{lead.full_name}</p>
                         <p className="mt-1 text-xs text-muted-foreground">
                           {lead.phone} · {lead.client_type}

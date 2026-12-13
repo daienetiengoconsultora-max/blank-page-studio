@@ -1,5 +1,7 @@
 # Roadmap — DTM CONSULTORIA FINANCEIRA
 
+- [x] Corrigir erros de código editável e verificar testes, compilação e páginas públicas, sem alterar dados
+
 - [x] Site público: Início, Como funciona, Valores e condições, FAQ, Fale conosco, Sobre, blog
 - [x] Formulário Fale Conosco → lead "Novo" no CRM (RPC receive_contact_lead)
 - [x] Área restrita (/acesso) só para a conta autorizada; recuperação de senha restrita

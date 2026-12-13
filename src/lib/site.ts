@@ -74,19 +74,30 @@ export const SERVICES: Service[] = [
       "Analisamos o seu cenário atual e orientamos sobre atitudes que pesam positivamente: pagar contas em dia, manter dados atualizados, usar o Cadastro Positivo e evitar excesso de consultas em pouco tempo.",
       "Ninguém pode garantir aumento de score. A pontuação é definida pelos birôs e a evolução depende do seu comportamento financeiro ao longo do tempo.",
     ],
-    steps: ["Leitura do relatório atual", "Pontos de atenção identificados", "Plano de hábitos recomendados", "Revisão periódica"],
+    steps: [
+      "Leitura do relatório atual",
+      "Pontos de atenção identificados",
+      "Plano de hábitos recomendados",
+      "Revisão periódica",
+    ],
     forWho: "Quem quer entender e melhorar a pontuação de forma realista",
   },
   {
     slug: "rating-comercial",
     name: "Rating Comercial",
-    short: "Orientação para compreender avaliações comerciais e informações cadastrais usadas em relações entre empresas.",
+    short:
+      "Orientação para compreender avaliações comerciais e informações cadastrais usadas em relações entre empresas.",
     body: [
       "O rating comercial reúne critérios de risco e histórico de relacionamento utilizados por fornecedores, parceiros e empresas na hora de conceder prazo, crédito ou fechar negócio.",
       "É diferente do score de pessoa física. Aqui entram dados cadastrais, histórico de pagamentos empresariais, protestos, restrições e a forma como a empresa se apresenta no mercado.",
       "Ajudamos a interpretar as informações disponíveis, identificar divergências cadastrais e organizar os dados para uma avaliação mais clara. Cada empresa usa critérios próprios — a DTM não controla a classificação de terceiros nem garante aprovação comercial.",
     ],
-    steps: ["Levantamento cadastral completo", "Análise das informações disponíveis", "Identificação de divergências", "Orientação de próximos passos"],
+    steps: [
+      "Levantamento cadastral completo",
+      "Análise das informações disponíveis",
+      "Identificação de divergências",
+      "Orientação de próximos passos",
+    ],
     forWho: "Empresas, MEI e autônomos que precisam de credibilidade comercial",
   },
   {

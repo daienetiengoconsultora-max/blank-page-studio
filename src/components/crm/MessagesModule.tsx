@@ -160,7 +160,11 @@ export function MessagesModule({ userId }: { userId: string }) {
               Copiar
             </button>
             {lead && (
-              <button className={btnGhost} onClick={() => void openWhatsAppAndLog()} disabled={!text}>
+              <button
+                className={btnGhost}
+                onClick={() => void openWhatsAppAndLog()}
+                disabled={!text}
+              >
                 Abrir WhatsApp e registrar
               </button>
             )}

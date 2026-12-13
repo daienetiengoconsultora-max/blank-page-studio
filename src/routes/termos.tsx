@@ -13,8 +13,8 @@ export const Route = createFileRoute("/termos")({
     <TextPage eyebrow="Termos" title="Termos de uso">
       <h2>Natureza do serviço</h2>
       <p>
-        A DTM Soluções Financeiras presta orientação e consultoria. Não somos instituição
-        financeira nem birô de crédito.
+        A DTM Soluções Financeiras presta orientação e consultoria. Não somos instituição financeira
+        nem birô de crédito.
       </p>
       <h2>Sem garantia de resultado</h2>
       <p>

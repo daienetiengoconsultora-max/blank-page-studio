@@ -23,7 +23,10 @@ export const Route = createFileRoute("/assinar/$token")({
   head: () => ({
     meta: [
       { title: `Assinar contrato | ${BRAND}` },
-      { name: "description", content: "Assinatura eletrônica do contrato de prestação de serviços." },
+      {
+        name: "description",
+        content: "Assinatura eletrônica do contrato de prestação de serviços.",
+      },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -124,7 +127,9 @@ function SignContractPage() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.drawImage(video, 0, 0, w, h);
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", 0.85),
+    );
     if (!blob) return setError("Falha ao capturar a foto.");
     const dataUrl = await fileToCompressedDataUrl(blob);
     setSelfie(dataUrl);
@@ -171,7 +176,11 @@ function SignContractPage() {
       setError(rpcError.message || "Não foi possível registrar a assinatura.");
       return;
     }
-    const payload = res as { client_signed_at?: string; company_signed_at?: string | null; status?: string };
+    const payload = res as {
+      client_signed_at?: string;
+      company_signed_at?: string | null;
+      status?: string;
+    };
     setData((prev) =>
       prev
         ? {
@@ -236,7 +245,9 @@ function SignContractPage() {
             </section>
 
             <section className="rounded-3xl border border-border bg-background p-6 shadow-elegant">
-              <h2 className="font-display text-lg font-semibold text-primary">Status das assinaturas</h2>
+              <h2 className="font-display text-lg font-semibold text-primary">
+                Status das assinaturas
+              </h2>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
                   <strong>Cliente:</strong>{" "}
@@ -258,9 +269,12 @@ function SignContractPage() {
                 onSubmit={submit}
                 className="rounded-3xl border border-border bg-background p-6 shadow-elegant"
               >
-                <h2 className="font-display text-lg font-semibold text-primary">Assinar como cliente</h2>
+                <h2 className="font-display text-lg font-semibold text-primary">
+                  Assinar como cliente
+                </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Para confirmar a veracidade da assinatura, é obrigatório tirar uma foto do seu rosto.
+                  Para confirmar a veracidade da assinatura, é obrigatório tirar uma foto do seu
+                  rosto.
                 </p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <label className="block text-xs font-semibold text-muted-foreground">
@@ -288,19 +302,32 @@ function SignContractPage() {
                 <div className="mt-5 rounded-2xl border border-border bg-card p-4">
                   <p className="text-sm font-semibold text-primary">Foto do rosto (obrigatória)</p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Use a câmera frontal em um ambiente iluminado. Rosto centralizado e sem óculos escuros.
+                    Use a câmera frontal em um ambiente iluminado. Rosto centralizado e sem óculos
+                    escuros.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {!cameraOn ? (
-                      <button type="button" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground" onClick={() => void startCamera()}>
+                      <button
+                        type="button"
+                        className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+                        onClick={() => void startCamera()}
+                      >
                         Abrir câmera
                       </button>
                     ) : (
                       <>
-                        <button type="button" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground" onClick={() => void captureFromCamera()}>
+                        <button
+                          type="button"
+                          className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+                          onClick={() => void captureFromCamera()}
+                        >
                           Capturar foto
                         </button>
-                        <button type="button" className="rounded-full border border-border px-4 py-2 text-sm font-semibold" onClick={stopCamera}>
+                        <button
+                          type="button"
+                          className="rounded-full border border-border px-4 py-2 text-sm font-semibold"
+                          onClick={stopCamera}
+                        >
                           Fechar câmera
                         </button>
                       </>
@@ -317,12 +344,25 @@ function SignContractPage() {
                     </label>
                   </div>
                   {cameraOn && (
-                    <video ref={videoRef} className="mt-3 w-full max-w-sm rounded-xl bg-black" playsInline muted />
+                    <video
+                      ref={videoRef}
+                      className="mt-3 w-full max-w-sm rounded-xl bg-black"
+                      playsInline
+                      muted
+                    />
                   )}
                   {selfie && (
                     <div className="mt-3">
-                      <img src={selfie} alt="Pré-visualização da selfie" className="max-h-56 rounded-xl border border-border" />
-                      <button type="button" className="mt-2 text-xs font-semibold text-primary underline" onClick={() => setSelfie(null)}>
+                      <img
+                        src={selfie}
+                        alt="Pré-visualização da selfie"
+                        className="max-h-56 rounded-xl border border-border"
+                      />
+                      <button
+                        type="button"
+                        className="mt-2 text-xs font-semibold text-primary underline"
+                        onClick={() => setSelfie(null)}
+                      >
                         Tirar outra foto
                       </button>
                     </div>
@@ -332,8 +372,9 @@ function SignContractPage() {
                 <label className="mt-4 flex items-start gap-3 text-sm text-muted-foreground">
                   <input type="checkbox" name="accept" className="mt-1" required />
                   <span>
-                    Li e aceito os termos deste contrato de prestação de serviços com a {COMPANY.legalName}.
-                    Autorizo o uso da foto do rosto apenas como evidência desta assinatura.
+                    Li e aceito os termos deste contrato de prestação de serviços com a{" "}
+                    {COMPANY.legalName}. Autorizo o uso da foto do rosto apenas como evidência desta
+                    assinatura.
                   </span>
                 </label>
                 {error && <p className="mt-3 text-sm text-destructive">{error}</p>}

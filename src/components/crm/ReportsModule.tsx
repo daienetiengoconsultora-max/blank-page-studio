@@ -58,10 +58,7 @@ export function ReportsModule() {
     () => countBy(leads.map((l) => l.source?.trim() || "Não informada")),
     [leads],
   );
-  const byStatus = useMemo(
-    () => countBy(leads.map((l) => stageLabel(l.status))),
-    [leads],
-  );
+  const byStatus = useMemo(() => countBy(leads.map((l) => stageLabel(l.status))), [leads]);
   const byLoss = useMemo(() => {
     const reasons = (lossActs.data ?? []).map((a) => {
       const m = a.description.match(/Motivo:\s*(.+)$/i);
@@ -113,7 +110,9 @@ export function ReportsModule() {
       <div className="grid gap-5 xl:grid-cols-2">
         <Card title="Leads por origem">{bars(bySource, "Sem dados de origem.")}</Card>
         <Card title="Leads por status">{bars(byStatus, "Sem dados de status.")}</Card>
-        <Card title="Motivos de perda">{bars(byLoss, "Nenhum caso perdido com motivo registrado.")}</Card>
+        <Card title="Motivos de perda">
+          {bars(byLoss, "Nenhum caso perdido com motivo registrado.")}
+        </Card>
         <Card title="Leads por mês">
           {months.length === 0 ? (
             <p className="text-sm text-muted-foreground">Sem dados.</p>

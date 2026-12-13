@@ -39,11 +39,7 @@ export function DiagnosticForm() {
       return setError("Envio indisponível no momento. Fale conosco pelo WhatsApp.");
     const d = parsed.data;
     const debtNum = Number(d.debt.replace(/\./g, "").replace(",", "."));
-    const objective =
-      `Diagnóstico: ${d.service}`.slice(
-        0,
-        100,
-      );
+    const objective = `Diagnóstico: ${d.service}`.slice(0, 100);
     setState("sending");
     const { error: rpcError } = await supabase.rpc("receive_public_lead", {
       p_name: d.name,
