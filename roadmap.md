@@ -1,5 +1,7 @@
 # Roadmap — DTM CONSULTORIA FINANCEIRA
 
+- [x] Aplicar foto, logo enviada e paleta azul ao site público; conferir computador e celular
+
 - [x] Corrigir erros de código editável e verificar testes, compilação e páginas públicas, sem alterar dados
 
 - [x] Site público: Início, Como funciona, Valores e condições, FAQ, Fale conosco, Sobre, blog

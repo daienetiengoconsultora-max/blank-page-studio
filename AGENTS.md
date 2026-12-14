@@ -16,3 +16,5 @@
 - Public visitors only write leads through SECURITY DEFINER RPCs (`receive_contact_lead`) with rate limiting; never grant anon table access — why: visitors must not read client data.
 - Business rules (prices, stages, 15-day alert, authorized email) live in `src/lib/crm.ts` with tests in `src/test/crm-rules.test.ts`.
 - Public contract reads must reject archived contracts inside `get_contract_for_signing` before loading customer data; regression migrations test active and archived links with rolled-back fixtures — why: archiving must revoke public access without hiding records from the CRM owner.
+
+- Scope public visual identity tokens to `.dtm-site-watermark`; retain root CRM tokens so public rebranding never restyles private modules.

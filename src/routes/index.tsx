@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { DiagnosticForm } from "@/components/site/DiagnosticForm";
 import { BRAND, SERVICES, SITE_URL, WHATSAPP_NUMBER, seo } from "@/lib/site";
+import portraitAsset from "@/assets/mulher.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,29 +72,33 @@ function Home() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#diagnostico"
-                className="rounded-full bg-[#C6A15B] px-6 py-3 text-sm font-semibold text-[#080808] shadow-md hover:bg-[#E4C77E]"
+                className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md hover:bg-primary/90"
               >
                 Solicitar atendimento
               </a>
             </div>
-            <p className="mt-5 text-xs text-white/75">
+            <p className="mt-5 text-xs text-secondary-foreground/75">
               Atendimento digital • Todo o Brasil • Análise individual
             </p>
           </div>
-          <div className="flex flex-col items-center gap-5">
+          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-border bg-card shadow-elegant">
             <img
-              src="/logo-dtm-consultoria-financeira.svg"
-              alt="DTM Soluções Financeiras"
-              width="520"
-              height="216"
-              className="h-auto w-64 max-w-full rounded-2xl shadow-xl md:w-80"
+              src={portraitAsset.url}
+              alt="Mulher sorrindo com camisa branca Nome Limpo sem burocracia"
+              width="490"
+              height="1004"
+              className="h-auto w-full"
               fetchPriority="high"
             />
-            <div id="diagnostico" className="w-full scroll-mt-28">
-              <DiagnosticForm />
-            </div>
           </div>
         </div>
+      </section>
+
+      <section id="diagnostico" className="mx-auto max-w-3xl scroll-mt-28 px-5 py-12">
+        <h2 className="mb-6 text-center font-display text-2xl font-semibold text-primary">
+          Solicite seu atendimento
+        </h2>
+        <DiagnosticForm />
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-14">
@@ -127,7 +132,7 @@ function Home() {
         <div className="mt-8 text-center">
           <Link
             to="/servicos"
-            className="inline-flex rounded-full border border-brand-gold px-6 py-3 text-sm font-semibold text-brand-gold hover:bg-brand-gold hover:text-white"
+            className="inline-flex rounded-full border border-brand-gold px-6 py-3 text-sm font-semibold text-brand-gold hover:bg-primary hover:text-primary-foreground"
           >
             Ver todos os serviços
           </Link>

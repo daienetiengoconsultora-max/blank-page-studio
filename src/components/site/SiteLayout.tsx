@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { BRAND, COMPANY, SERVICES, whatsappLink } from "@/lib/site";
+import logoAsset from "@/assets/nome-limpo.webp.asset.json";
 
 const NAV = [
   { to: "/", label: "Início" },
@@ -13,7 +14,10 @@ const NAV = [
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="dtm-site-watermark min-h-screen bg-background font-sans text-foreground">
+    <div
+      className="dtm-site-watermark min-h-screen bg-background font-sans text-foreground"
+      style={{ "--site-logo": `url("${logoAsset.url}")` } as import("react").CSSProperties}
+    >
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2">
           <Link
@@ -22,11 +26,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             aria-label={`${BRAND} - Início`}
           >
             <img
-              src="/logo-dtm-consultoria-financeira.svg"
-              alt="Logo DTM Soluções Financeiras"
-              width="520"
-              height="216"
-              className="h-auto w-28 shrink-0 object-contain object-center sm:w-40"
+              src={logoAsset.url}
+              alt="Nome Limpo sem burocracia — logo"
+              width="965"
+              height="555"
+              className="h-auto w-24 shrink-0 rounded-lg object-contain object-center sm:w-32"
               fetchPriority="high"
             />
             <span className="max-w-[130px] text-xs font-bold leading-tight text-brand-gold sm:max-w-none sm:text-sm">
@@ -52,7 +56,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               >
                 Serviços <span aria-hidden="true">⌄</span>
               </Link>
-              <div className="invisible absolute left-0 top-full z-50 min-w-64 rounded-xl border border-border bg-white p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="invisible absolute left-0 top-full z-50 min-w-64 rounded-xl border border-border bg-card p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                 {SERVICES.map((service) => (
                   <Link
                     key={service.slug}
@@ -91,7 +95,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </button>
         </div>
         {open && (
-          <nav className="flex flex-col gap-1 border-t border-brand-gold/40 bg-brand-white px-5 py-3 lg:hidden">
+          <nav className="flex flex-col gap-1 border-t border-brand-gold/40 bg-brand-white px-5 py-3 text-brand-ink lg:hidden">
             <Link to="/" onClick={() => setOpen(false)} className="py-2 text-sm font-medium">
               Início
             </Link>
@@ -129,14 +133,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         )}
       </header>
       <main>{children}</main>
-      <footer className="bg-brand-spectrum px-5 py-12 text-sm text-white">
+      <footer className="bg-brand-spectrum px-5 py-12 text-sm text-secondary-foreground">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
           <div className="min-w-0">
             <img
-              src="/logo-dtm-consultoria-financeira.svg"
-              alt="DTM Soluções Financeiras"
-              width="520"
-              height="216"
+              src={logoAsset.url}
+              alt="Nome Limpo sem burocracia"
+              width="965"
+              height="555"
               className="mb-5 h-auto w-56 max-w-full rounded-xl shadow-lg sm:w-64"
               loading="lazy"
             />
